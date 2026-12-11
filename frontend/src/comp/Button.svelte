@@ -6,14 +6,18 @@
 	let {
 		children,
 		type = 'primary',
-		onclick = () => {}
-	}: { children: any; type: ButtonVariant; onclick: () => void } = $props();
+		className = '',
+		classNameInner = '',
+		onclick = () => {},
+		...rest
+	}: { children: any; type?: ButtonVariant; className?: string; classNameInner?: string; onclick: () => void } = $props();
 </script>
 
-<Borderd>
+<Borderd className={className}>
 	<button
-		class="flex size-full items-center justify-center px-1 text-white uppercase hover:bg-white hover:text-black"
+		class={'flex size-full items-center justify-center px-1 text-white uppercase hover:bg-white hover:text-black ' + classNameInner}
 		{onclick}
+		{...rest}
 	>
 		{#if children}
 			{@render children()}
